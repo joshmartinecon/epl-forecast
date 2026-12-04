@@ -116,7 +116,7 @@ info_panel <- function(id) wellPanel(tags$div('Created by ',tags$a('Josh Martin'
 competition_picker <- function(id,all=FALSE) wellPanel(selectInput(id,'Competition',choices=if(all)c('All competitions'='all',competition_choices) else competition_choices,
   selected=if(all)'all' else 'epl'))
 
-ui<-fluidPage(tags$head(tags$style(HTML('.lede {color:#555;margin-bottom:18px;} table.dataTable {width:auto !important;} table.dataTable th,table.dataTable td {white-space:nowrap;} .data-note {color:#555;margin-bottom:12px;}')),
+ui<-fluidPage(tags$head(tags$style(HTML('.lede {color:#555;margin-bottom:18px;} table.dataTable {width:auto !important;} table.dataTable th,table.dataTable td {white-space:nowrap;} .data-note {color:#555;margin-bottom:12px;} .dt-wrap {overflow-x:auto;}')),
   tags$script(HTML("$(document).on('shiny:connected',function(){Shiny.setInputValue('tz',Intl.DateTimeFormat().resolvedOptions().timeZone);});"))),
   titlePanel('Soccer Ratings & Forecasts'),
   tabsetPanel(type='tabs',
@@ -124,10 +124,10 @@ ui<-fluidPage(tags$head(tags$style(HTML('.lede {color:#555;margin-bottom:18px;} 
       wellPanel(tags$div(tags$b('Massey'),' — strength from wins, draws and losses'),tags$br(),
         tags$div(tags$b('Underlying'),' — strength from match statistics'),tags$br(),tags$div(tags$b('Luck'),' — the gap between them'))),
       column(9,div(class='lede',p('Team strength is estimated across European matches, then each competition is simulated separately. Probabilities are the share of simulations ending in each outcome.')),
-        div(class='data-note',textOutput('forecast_note')),DTOutput('forecast')))),
+        div(class='data-note',textOutput('forecast_note')),div(class='dt-wrap',DTOutput('forecast'))))),
     tabPanel('Next matchday',fluidRow(column(3,competition_picker('lg_next',TRUE),info_panel('info_next')),
       column(9,div(class='lede',p("Win/draw/loss probabilities are stated from the home team's perspective. Dates and kickoff times are in your local time zone; use the search box to filter.")),
-        div(class='data-note',textOutput('next_note')),DTOutput('nextday')))),
+        div(class='data-note',textOutput('next_note')),div(class='dt-wrap',DTOutput('nextday'))))),
     tabPanel('Interactive Graph',fluidRow(column(3,competition_picker('lg_graph'),info_panel('info_graph')),
       column(9,div(class='lede',p('Realised results against what the match statistics support. Clubs above the dotted line have collected more than their performances merit; clubs below have collected less. Hover a club for detail.')),
         div(class='data-note',textOutput('graph_note')),plotlyOutput('crest',height='560px'))))))
@@ -157,7 +157,7 @@ server<-function(input,output,session) {
     labels<-c(team='Team',pts_now='Pts',exp_pts='Proj. pts',exp_rank='Proj. rank',p_title='Title',p_top4='Top 4',p_releg=if(input$lg_forecast %in% c('eredivisie','belgian-pro-league','liga-portugal')) 'Bottom two (direct drop)' else 'Bottom three',p_releg_playoff='16th (relegation playoff)',
       top8='Top 8',playoff='Play-off entry',r16='Last 16',qf='Quarter-final',sf='Semi-final',final='Final',champion='Title',massey_rtg='Massey',exp_rtg='Underlying',luck='Luck')
     datatable(d[,cols],rownames=FALSE,class='compact stripe hover',width='auto',colnames=unname(labels[cols]),
-      options=list(pageLength=nrow(d),paging=FALSE,lengthChange=FALSE,dom='t',autoWidth=TRUE,scrollX=TRUE)) |>
+      options=list(pageLength=nrow(d),paging=FALSE,lengthChange=FALSE,dom='t',autoWidth=TRUE)) |>
       formatRound(intersect(c('exp_pts','exp_rank'),cols),digits=1) |> formatRound(c('massey_rtg','exp_rtg','luck'),digits=2) |>
       formatCurrency(pc,currency='%',before=FALSE,digits=0)
   })
@@ -175,7 +175,7 @@ server<-function(input,output,session) {
   output$nextday<-renderDT({
     datatable(nxt_local(),rownames=FALSE,class='compact stripe hover',width='auto',
       colnames=c('Date','Time','Competition','Home','Away','Home win','Draw','Away win'),
-      options=list(pageLength=25,lengthChange=FALSE,dom='ftp',autoWidth=TRUE,ordering=FALSE,scrollX=TRUE)) |>
+      options=list(pageLength=25,lengthChange=FALSE,dom='ftp',autoWidth=TRUE,ordering=FALSE)) |>
       formatStyle(c('win','draw','lose'),background=styleColorBar(c(0,100),'#e8eef7'),backgroundSize='98% 70%',backgroundRepeat='no-repeat',backgroundPosition='center') |>
       formatCurrency(c('win','draw','lose'),currency='%',before=FALSE,digits=0)
   })

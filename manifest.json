@@ -2386,22 +2386,22 @@
   },
   "files": {
     "app.R": {
-      "checksum": "14e84a04581170fb21b1ed9c0229a267"
+      "checksum": "c550853c8c7cf7c3fb9f5ef23524ea42"
     },
     "data/europe_match_data.csv": {
-      "checksum": "1593f083be758d368de7206baf473aa9"
+      "checksum": "65308cbf2144e046d9ccd263e76c658f"
     },
     "data/internal/forecast_state.rds": {
-      "checksum": "6402e4a5b0c623a77faf819321028073"
+      "checksum": "79039b7dfe6a3a004a072a2846544a93"
     },
     "data/latest_match_probabilities.csv": {
-      "checksum": "9dc02f6810303d50d1796616f4977c85"
+      "checksum": "9b7c3682797c1cec9ef891b7940b4cec"
     },
     "data/match_status_overrides.csv": {
       "checksum": "5e64b330551ed03d8553ffe999301dbf"
     },
     "data/season_projections.csv": {
-      "checksum": "08a0283f0f66d4d3c3c9aa41e4f7ec83"
+      "checksum": "02327e8f028346ad38368c9ee18b4a09"
     },
     "forecast.R": {
       "checksum": "f9757667c3b2397d56ae0c41d8c379c0"
