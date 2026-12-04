@@ -1,115 +1,34 @@
-# EPL Ratings and Season Forecast
+# European Football Forecast
 
-Team strength ratings and end-of-season simulations for the English Premier League, built from match-level data scraped from FotMob
+Eleven domestic leagues (including the Eredivisie, Belgian Pro League, Liga Portugal, Danish Superliga, Greek Super League, and Norwegian Eliteserien) and the Champions League, Europa League, and Conference League. One pooled European model supplies match probabilities and season simulations. Its only match-performance input is net xG on target (home xGOT minus away xGOT) from completed matches; FotMob ratings are not used. The Shiny app is still `app.R`.
 
-The core idea that if you know the margin in every match, you can solve for the underlying team strengths with a system of linear equations (a.k.a the Massey rating)
-What this repo adds is a second rating built on underlying performance rather than realized goals, and the gap between the two is a measure of how much a team has over- or under-performed its process
+## How it's updated
 
----
+The data collection and forecasting run in a separate working copy. After each forecast, the app and the files it reads are copied here and pushed, and the Posit Connect app redeploys from this repository. This repository holds only what the app needs to run. To view it locally, open this folder in RStudio and run `shiny::runApp(".")`. The app never re-runs the forecast. `forecast.R` is included because the app loads its competition list and helper functions.
 
-## What it does
+## Open
 
-1. **Scrapes** every Premier League fixture and finished match from FotMob
-2. **Rates** all 20 teams three ways — on goal difference, on expected goals
-   (xG), and on a possession-value index derived from FotMob's momentum graph
-3. **Decomposes** goal-based strength into the part explained by underlying
-   performance and the part that isn't (call it luck, finishing, or model
-   error)
-4. **Simulates** the remaining fixtures 10,000 times to produce a distribution
-   over final points and league position
-
----
-
-## Method
-
-### Ratings
-
-- Stack the played matches into a design matrix `X` where each row is a match, coded `+1` for the home team and `-1` for the away team 
-- Regressing the home margin on `X` plus a constant recovers each team's rating and a home-advantage term simultaneously
-  - So ratings are already adjusted for strength of schedule, which matters a lot early in a season when fixture lists are unbalanced
-- The design matrix is rank deficient by one (every row sums to zero), so one team is dropped for identification and ratings are re-centred to mean zero afterwards
-- Ratings are in goals per match: the predicted neutral-site margin for team *i* against team *j* is `r[i] - r[j]`
-  - The same machinery is applied three times, to goal difference, xG difference, and momentum difference
-
-### Expected rating and "luck"
-
-- A team-level regression of the goals-based rating on the xG and momentum ratings gives:
-  - **Expected rating** — fitted values
-    - Team strength as implied by underlying performance
-  - **Luck** — residuals
-    - Realized strength in excess of what the underlying numbers support
-    - "Luck" is a convenient label but an imprecise one as the residual bundles genuine variance with finishing quality, goalkeeping, and xG model error
-    - Example: A team with an elite finisher will sit above the line year after year
-    
-### Uncertainty
-
-- Standard errors come from a bootstrap that resamples matches and reruns the entire pipeline (ratings and the team-level regression)
-  - The bootstrap uses ridge with `lambda` as a tuning parameter which will be chosen by held-out predictive error on match margins once enough matchweeks have accumulated
-
-### Match outcomes
-
-- Three outcomes with a natural order (away win < draw < home win), so I use an ordered logistic regression on the rating difference
-  - The two cutpoints define the width of the draw band on the latent scale, which answers directly how close two teams have to be for a draw to become likely
-- Home advantage enters implicitly: the model is fit on home-oriented outcomes, so the cutpoints absorb it
-
-### Simulation
-
-- For each of 10,000 replicates: 
-  - draw one bootstrap row (a full, internally consistent set of 20 ratings)
-  - compute outcome probabilities for every remaining fixture
-  - sample an actual result from each
-  - add the points to what has already been banked
-  - and rank the table
-
-- Ratings are drawn as whole rows, not independently per team, which preserves the correlation induced by mean-centring
-  - Otherwise you would simulate seasons in which every club is simultaneously above average
-  
-- And each match is realized, not scored at its expected value
-  - A team with a 50% win probability wins or loses, it does not collect 1.5 points
-
----
-
-## Outputs
-
-`epl_table.csv` — one row per team:
-
-| column | meaning |
+| File in `data/` | What it contains |
 | --- | --- |
-| `pts_now` | points banked to date |
-| `exp_pts` | mean simulated final points |
-| `exp_rank` | mean simulated final position |
-| `p_title` | share of simulations finishing 1st |
-| `p_top4` | share finishing top four |
-| `p_releg` | share finishing 18th or below |
-| `massey_rtg` | rating from realized goal difference |
-| `exp_rtg` | rating from underlying performance |
-| `luck` | difference between the two |
+| `latest_match_probabilities.csv` | One row per forecastable fixture with the competition, teams, UTC and Eastern kickoff, three probabilities on a 0–100 scale, and generation time. The app shows the next matchday subset. |
+| `season_projections.csv` | One row per team and competition. League and UEFA fields differ, so some columns are blank. |
+| `europe_match_data.csv` | The combined source of truth for fixture identities, match status, results, and training features. |
+| `match_status_overrides.csv` | Reviewed exceptions, including the suspended Rayo Vallecano–Athletic Club match. Not an ordinary output. |
 
-`next_match_predictions.csv` — win/draw/loss probabilities for the next matchday
+`data/internal/forecast_state.rds` holds the verified fit, ratings, model diagnostics, and app metadata from the same run as the CSVs. The app checks that the CSVs match it and shows nothing until they do.
 
-`epl_stats.png` — expected rating against realized rating, plotted with club crests
-  - The dotted 45° line is the break-even: above it a team has out-performed its underlying numbers, below it the reverse
+The Eredivisie uses FotMob league 57 and its 18-team, 306-fixture regular season. Dutch match statistics enter the same pooled model used by the UEFA forecasts. The Dutch table shows top-four finish (not UEFA qualification), direct relegation (17th–18th), and relegation-playoff entry (16th). It does not simulate either Dutch playoff. Points ties use goal difference, then goals scored, then random order rather than modeling head-to-head or a deciding match.
 
----
+The Belgian Pro League uses FotMob league 40 and its 2026–27 18-team, 306-fixture schedule without playoffs. Current-season Belgian match statistics enter the pooled model. The table shows top-four finish, not European qualification, and direct relegation for the bottom two. Points ties use wins, goal difference and goals scored, followed by those criteria in away matches. An unresolved tie is randomized rather than simulating a deciding match.
 
-### Scraping notes
+The Danish Superliga uses FotMob league 46. Its 12-club, 132-fixture regular season contributes current-season xGOT to the pooled model. Danish projections show regular-season points and ratings only; no split-stage, title, or relegation odds are inferred.
 
-- FotMob is a Next.js application
-  - The fixture and match data are not in the rendered DOM but in a JSON payload inside a `<script id="__NEXT_DATA__">` tag, so no headless browser is needed
-  - Parse the JSON and read it directly
+Liga Portugal uses its 18-club, 306-fixture regular season. The table shows top-four finish, direct relegation (17th–18th), and relegation-playoff entry (16th). Points ties use goal difference, then goals scored, then random order; the official first tiebreak, head-to-head, is not modeled.
 
-- The scrape is deliberately throttled as FotMob's terms restrict bulk extraction
+Match odds are model estimates, not market odds. Supported suspended matches use a remaining-time Poisson estimate from the recorded score and elapsed time. UEFA scenarios use approximate late tie-breaks when exact metadata is absent. Use the timestamp in the forecast CSV to tell which run produced a probability.
 
----
+The app uses R with `shiny`, `DT`, `plotly`, and `base64enc`. `manifest.json` lists the packages Posit Connect installs.
 
-## Limitations
+The Greek Super League uses FotMob league 135. Its 14-club, 182-fixture regular season contributes current-season xGOT to the pooled model. Greek projections show regular-season points and ratings only. The 2026/27 Volos three-point deduction applies to the standings and season projections, not the model fit or match odds. For Greece, the split stage, title, and relegation are not simulated.
 
-- **Small samples early.** 
-  - With three or four matches per team, ratings are barely identified
-  - Wide intervals are a feature, not a bug
-- **The momentum index is not Excpected Threat (xT).**
-  - FotMob exposes a single signed value per minute amd summing the positive and negative parts to get team totals is a construction, not a figure FotMob publishes
-  - Thus far, contrary to prior beliefs, it is *negatively* associated with goal margins
-- **No squad information.**
-  - Injuries, transfers, and fixture congestion are currently invisible to the model
-  - A team's rating carries forward unchanged regardless of who is available
+Norwegian Eliteserien uses FotMob league 59 and the 2026 calendar-year season (16 clubs, 240 fixtures) only. The app displays projected points, not title/relegation odds. All other competitions retain the 2026/27 season.
