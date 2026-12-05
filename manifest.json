@@ -2389,19 +2389,19 @@
       "checksum": "c550853c8c7cf7c3fb9f5ef23524ea42"
     },
     "data/europe_match_data.csv": {
-      "checksum": "65308cbf2144e046d9ccd263e76c658f"
+      "checksum": "116c4c7233892b487f5f5b7f86ebc229"
     },
     "data/internal/forecast_state.rds": {
-      "checksum": "79039b7dfe6a3a004a072a2846544a93"
+      "checksum": "73f8d5553a0d8a74282faca0b53559d5"
     },
     "data/latest_match_probabilities.csv": {
-      "checksum": "9b7c3682797c1cec9ef891b7940b4cec"
+      "checksum": "167306cc45bb7f82cb2f70a3bc1a4369"
     },
     "data/match_status_overrides.csv": {
       "checksum": "5e64b330551ed03d8553ffe999301dbf"
     },
     "data/season_projections.csv": {
-      "checksum": "02327e8f028346ad38368c9ee18b4a09"
+      "checksum": "22c346a9d5ed2c3f771fdd1599407143"
     },
     "forecast.R": {
       "checksum": "f9757667c3b2397d56ae0c41d8c379c0"
