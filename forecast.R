@@ -45,6 +45,11 @@ portuguese_competition <- transform(competitions[competitions$league=="eredivisi
   association="POR", tz="Europe/Lisbon")
 competitions <- rbind(competitions[competitions$kind=="domestic",], portuguese_competition,
                       competitions[competitions$kind=="uefa",])
+turkish_competition <- transform(competitions[competitions$league=="liga-portugal",],
+  league="turkish-super-lig", label="Turkish S\u00fcper Lig", id="71", slug="super-lig",
+  association="TUR", n_releg=3L, relegation_playoff=FALSE, tz="Europe/Istanbul")
+competitions <- rbind(competitions[competitions$kind=="domestic",], turkish_competition,
+                      competitions[competitions$kind=="uefa",])
 regular_points_only <- c("danish-superliga","greek-super-league","norwegian-eliteserien")
 competition_season <- function(competition_id) ifelse(competition_id=="norwegian-eliteserien","2026","2026/2027")
 

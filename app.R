@@ -39,7 +39,7 @@ forecast_state <- function(s,id) {
   continuation_note<-continuation_summary(s$data[s$data$competition_id==id,,drop=FALSE])
   list(ready=TRUE,message=paste(format(z$simulations,big.mark=','),'simulations using the supplied results and schedule.',
     paste0("Forecast generated: ",s$generated_utc,"."),
-    if(approximate)'UEFA late tie-breaks are approximate.' else if(id=='danish-superliga')'Danish regular-season points only; split-stage, title and relegation odds are not simulated.' else if(id=='norwegian-eliteserien')'Norwegian Eliteserien 2026 calendar-year season; points only, no title or relegation odds.' else if(id=='greek-super-league')'Greek regular-season points only, including the 2026/27 Volos points deduction; split-stage, title and relegation odds are not simulated.' else if(id=='eredivisie')'Dutch regular season only. Goal difference and goals scored break point ties; remaining ties are randomized. Playoff column is the chance of finishing 16th.' else if(id=='liga-portugal')'Liga Portugal regular season. Goal difference and goals scored break point ties (the official first tiebreak, head-to-head, is not modeled); remaining ties are randomized. Playoff column is the chance of finishing 16th.' else if(id=='belgian-pro-league')'Belgian regular season; points ties use wins, goal difference, and goals scored, then the corresponding away records. A remaining tie is randomized.' else if(id %in% competitions$league[competitions$kind=='domestic'])'Domestic tied-point ranks are resolved randomly.' else 'Official tie-break inputs are included.',continuation_note))
+    if(approximate)'UEFA late tie-breaks are approximate.' else if(id=='danish-superliga')'Danish regular-season points only; split-stage, title and relegation odds are not simulated.' else if(id=='norwegian-eliteserien')'Norwegian Eliteserien 2026 calendar-year season; points only, no title or relegation odds.' else if(id=='greek-super-league')'Greek regular-season points only, including the 2026/27 Volos points deduction; split-stage, title and relegation odds are not simulated.' else if(id=='eredivisie')'Dutch regular season only. Goal difference and goals scored break point ties; remaining ties are randomized. Playoff column is the chance of finishing 16th.' else if(id=='liga-portugal')'Liga Portugal regular season. Goal difference and goals scored break point ties (the official first tiebreak, head-to-head, is not modeled); remaining ties are randomized. Playoff column is the chance of finishing 16th.' else if(id=='turkish-super-lig')'Turkish S\u00fcper Lig regular season. Goal difference and goals scored break point ties (the official first tiebreak, head-to-head, is not modeled); remaining ties are randomized.' else if(id=='belgian-pro-league')'Belgian regular season; points ties use wins, goal difference, and goals scored, then the corresponding away records. A remaining tie is randomized.' else if(id %in% competitions$league[competitions$kind=='domestic'])'Domestic tied-point ranks are resolved randomly.' else 'Official tie-break inputs are included.',continuation_note))
 }
 
 points_now <- function(s,id,ids) {
@@ -145,7 +145,11 @@ forecast_columns <- function(id,available) {
 }
 
 server<-function(input,output,session) {
-  state<-reactive({invalidateLater(30000,session);app_state()})
+  # Reload only when the forecast files change (checked every 30 seconds), so tables keep
+  # a visitor's sorting instead of redrawing on a timer.
+  state<-reactivePoll(30000,session,
+    checkFunc=function() tools::md5sum(c('data/internal/forecast_state.rds','data/europe_match_data.csv','data/latest_match_probabilities.csv','data/season_projections.csv','data/match_status_overrides.csv')),
+    valueFunc=app_state)
   for(id in c('info_forecast','info_next','info_graph')) local({target<-id;output[[target]]<-renderText({s<-state();if(!s$ready)'Ratings awaiting update' else paste('Results through:',max(s$data$date[s$data$match_status=='completed']))})})
   observeEvent(input$lg_forecast,ignoreInit=TRUE,updateSelectInput(session,'lg_graph',selected=input$lg_forecast))
   observeEvent(input$lg_graph,ignoreInit=TRUE,updateSelectInput(session,'lg_forecast',selected=input$lg_graph))

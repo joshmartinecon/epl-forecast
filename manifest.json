@@ -2386,25 +2386,25 @@
   },
   "files": {
     "app.R": {
-      "checksum": "c550853c8c7cf7c3fb9f5ef23524ea42"
+      "checksum": "51fc40f0cfc5b07b7c84a96a594f09cd"
     },
     "data/europe_match_data.csv": {
-      "checksum": "116c4c7233892b487f5f5b7f86ebc229"
+      "checksum": "eda944d5f6af80af8df3695d4e394ecc"
     },
     "data/internal/forecast_state.rds": {
-      "checksum": "73f8d5553a0d8a74282faca0b53559d5"
+      "checksum": "3c9586201285dd3b6f74f6190664d651"
     },
     "data/latest_match_probabilities.csv": {
-      "checksum": "167306cc45bb7f82cb2f70a3bc1a4369"
+      "checksum": "ac5a686e2e24f6242edb67738a353b0d"
     },
     "data/match_status_overrides.csv": {
       "checksum": "5e64b330551ed03d8553ffe999301dbf"
     },
     "data/season_projections.csv": {
-      "checksum": "22c346a9d5ed2c3f771fdd1599407143"
+      "checksum": "85072021dc66ee0b21632b6ce52abc2e"
     },
     "forecast.R": {
-      "checksum": "f9757667c3b2397d56ae0c41d8c379c0"
+      "checksum": "f416f0aec0fe8d51fce568528e7be363"
     },
     "logos/belgian-pro-league/cercle-brugge-logo-footylogos.png": {
       "checksum": "b8c3e31e9726f67795a6db2458810523"
@@ -3111,8 +3111,50 @@
     "logos/serie-a/venezia-fc-logo-footylogos.png": {
       "checksum": "67bd77baa652a8dbffd50e7f46070760"
     },
+    "logos/turkish-super-lig/turkish-super-lig-1569.png": {
+      "checksum": "9d6f3ae96d6783fb39a7f5ed7f71a503"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-1925.png": {
+      "checksum": "80dcfc61cc4dd5fcedcc62f447346f3c"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-1933.png": {
+      "checksum": "bb970f7e8b087f3fdb53d25474aa75d9"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-2166.png": {
+      "checksum": "5c3be672451adc97bf398120afd124c8"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-281467.png": {
+      "checksum": "6dbed6ff2685e3ff015bdd9bb886b104"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-357274.png": {
+      "checksum": "81fed5a18c10836086b7366a288447c8"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-4081.png": {
+      "checksum": "5d1f1edb78b1f418560d6bd12cff038b"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-4678.png": {
+      "checksum": "fd75f1ec56f28a346dcc2746afaab70b"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-4681.png": {
+      "checksum": "e87fd6f775d1d9f7bac0b6d16952a6eb"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-4685.png": {
+      "checksum": "4ee83b87457d16fada36c9f9a2cf66a1"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-7800.png": {
+      "checksum": "ce5f59548ddf3a75a0a4d07bd924c229"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-8622.png": {
+      "checksum": "f8b2be01a7d915727fbd6f3ea0a5d5ee"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-96498.png": {
+      "checksum": "ea3f172335532b1fc4c17a72f2e43edc"
+    },
+    "logos/turkish-super-lig/turkish-super-lig-9750.png": {
+      "checksum": "9159eb5147cdb7e6dd08ceea3ce9a11e"
+    },
     "readme.md": {
-      "checksum": "47d9e7936cce6f438da2d9b458c58325"
+      "checksum": "3bd831c9e3546abd6813c8ce8151073b"
     }
   },
   "users": null
