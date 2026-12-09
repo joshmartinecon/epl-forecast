@@ -50,7 +50,12 @@ turkish_competition <- transform(competitions[competitions$league=="liga-portuga
   association="TUR", n_releg=3L, relegation_playoff=FALSE, tz="Europe/Istanbul")
 competitions <- rbind(competitions[competitions$kind=="domestic",], turkish_competition,
                       competitions[competitions$kind=="uefa",])
-regular_points_only <- c("danish-superliga","greek-super-league","norwegian-eliteserien")
+austrian_competition <- transform(competitions[competitions$league=="danish-superliga",],
+  league="austrian-bundesliga", label="Austrian Bundesliga", id="38", slug="bundesliga",
+  association="AUT", tz="Europe/Vienna")
+competitions <- rbind(competitions[competitions$kind=="domestic",], austrian_competition,
+                      competitions[competitions$kind=="uefa",])
+regular_points_only <- c("danish-superliga","greek-super-league","norwegian-eliteserien","austrian-bundesliga")
 competition_season <- function(competition_id) ifelse(competition_id=="norwegian-eliteserien","2026","2026/2027")
 
 # The federation upheld Volos's three-point deduction on 29 Oct 2026.

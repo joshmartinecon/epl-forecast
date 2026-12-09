@@ -2386,25 +2386,52 @@
   },
   "files": {
     "app.R": {
-      "checksum": "51fc40f0cfc5b07b7c84a96a594f09cd"
+      "checksum": "6017fa67a5563b9d7825cce650842393"
     },
     "data/europe_match_data.csv": {
-      "checksum": "d73342a96304e70d50d5b149162d3016"
+      "checksum": "894f50ad7dac20846958b9ca7e2d5573"
     },
     "data/internal/forecast_state.rds": {
-      "checksum": "77be5cc200eeb6896850a262b6097571"
+      "checksum": "67631101713a4ffd63287f6a54b603b6"
     },
     "data/latest_match_probabilities.csv": {
-      "checksum": "799c1ccf1959ba1a94418752c1ffac9f"
+      "checksum": "4f0bcf65e44d44d1058fd6b8638c0c66"
     },
     "data/match_status_overrides.csv": {
       "checksum": "5e64b330551ed03d8553ffe999301dbf"
     },
     "data/season_projections.csv": {
-      "checksum": "2e8d7b62774e7f2694f45cc008e27fac"
+      "checksum": "1e86b3220244d15eea43a3c6ec8c7a11"
     },
     "forecast.R": {
-      "checksum": "f416f0aec0fe8d51fce568528e7be363"
+      "checksum": "887f43c681354c978be83c1c9555e8bc"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-10008.png": {
+      "checksum": "cfc5e520b968c6ab16c589fc2f65ecc6"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-10011.png": {
+      "checksum": "6fb152b9b0263c26843a86011b76df42"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-10012.png": {
+      "checksum": "ba31d650f728b7ef50c7886ecd5547ba"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-10015.png": {
+      "checksum": "974184d28ffa21536943f82335542d88"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-10017.png": {
+      "checksum": "e1ad9da28853f0f0d749ddf19b8607f5"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-10056.png": {
+      "checksum": "7f833de6c295e6ef12bfe1977b131a4b"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-1583.png": {
+      "checksum": "f3831fd59afcd944929b51fbd5b9a8f7"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-1954.png": {
+      "checksum": "6802286d8927490494cd4f50861a723c"
+    },
+    "logos/austrian-bundesliga/austrian-bundesliga-9982.png": {
+      "checksum": "41ae3916b860be31612eb9fd83ee785d"
     },
     "logos/belgian-pro-league/cercle-brugge-logo-footylogos.png": {
       "checksum": "b8c3e31e9726f67795a6db2458810523"
