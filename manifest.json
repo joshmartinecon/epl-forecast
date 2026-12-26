@@ -2392,16 +2392,16 @@
       "checksum": "62899ec9cf4c893001f266b73be3c3f4"
     },
     "data/internal/forecast_state.rds": {
-      "checksum": "49d7d39a2a471f03b3592914913ecb29"
+      "checksum": "a591519c6db779bf66a5ca03c9e24bcc"
     },
     "data/latest_match_probabilities.csv": {
-      "checksum": "a06d36590436ea43f34ec401f9a5e13e"
+      "checksum": "133c608240b52448a33914a8715be8c3"
     },
     "data/match_status_overrides.csv": {
       "checksum": "5e64b330551ed03d8553ffe999301dbf"
     },
     "data/season_projections.csv": {
-      "checksum": "33a4f5111d8248386ae1d71d9e149ce1"
+      "checksum": "b3098817c234bf27217eb0b122b1d376"
     },
     "forecast.R": {
       "checksum": "887f43c681354c978be83c1c9555e8bc"
